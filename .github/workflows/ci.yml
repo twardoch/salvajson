@@ -1,20 +1,16 @@
 name: CI/CD
-
 on:
   push:
     tags:
       - "v[0-9]*" # Match version tags
   pull_request: # Run CI checks on PRs
   workflow_dispatch: # Allow manual triggers
-
 permissions:
   contents: write # Needed for creating releases
   id-token: write # Needed for PyPI trusted publishing
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
   prepare:
     runs-on: ubuntu-latest
@@ -50,7 +46,6 @@ jobs:
           path: dist/
           retention-days: 5
           if-no-files-found: error # Fail if dist/ is empty
-
   test:
     needs: prepare
     strategy:
@@ -79,4 +74,3 @@ jobs:
         run: pre-commit run --all-files --show-diff-on-failure
       - name: Run tests
         run: pytest -v
-

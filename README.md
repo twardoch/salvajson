@@ -74,11 +74,11 @@ The JavaScript engine is embedded in-process via PythonMonkey — no Node.js req
 
 ## API reference
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `salvaj` | `(json_str: str) -> str` | Repair broken JSON; return valid JSON string |
-| `loads` | `(s: bytes \| str, **kw) -> Any` | Parse JSON with automatic repair fallback |
-| `dumps` | `(obj, *, indent=None, sort_keys=False, **kw) -> str` | Serialize to JSON string |
+| Function | Signature                                             | Description                                  |
+| -------- | ----------------------------------------------------- | -------------------------------------------- |
+| `salvaj` | `(json_str: str) -> str`                              | Repair broken JSON; return valid JSON string |
+| `loads`  | `(s: bytes \| str, **kw) -> Any`                      | Parse JSON with automatic repair fallback    |
+| `dumps`  | `(obj, *, indent=None, sort_keys=False, **kw) -> str` | Serialize to JSON string                     |
 
 ## Performance notes
 

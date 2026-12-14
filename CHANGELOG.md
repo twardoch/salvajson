@@ -3,6 +3,7 @@
 ## v2.7.6 (unreleased)
 
 ### Improvements
+
 - Migrated pytest configuration from `pytest.ini` to `pyproject.toml` (`[tool.pytest.ini_options]`) — eliminates duplicate config and resolves `hatch test` argument conflict
 - Fixed version-format test patterns to accept hatch-vcs dev/dirty suffixes (e.g. `2.7.6.dev11+gec76a4218.d20260629`)
 - Added Jekyll docs site under `docs/` with full API reference, what-it-fixes matrix, and comparison table vs. `demjson3`/`hjson`/`json5`/`pyjson5`
@@ -10,6 +11,7 @@
 ## v2.7.5 (2025-06-29)
 
 ### Features
+
 - `src/` layout with `hatchling` + `hatch-vcs` build system
 - Three public functions: `salvaj()`, `loads()`, `dumps()`
 - Fast path via `orjson` for valid JSON; repair path via jsonic/SpiderMonkey (PythonMonkey)

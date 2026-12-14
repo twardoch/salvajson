@@ -32,24 +32,28 @@ This document explains how to develop, test, and release salvajson.
 ### Installation
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/twardoch/salvajson.git
    cd salvajson
    ```
 
-2. **Create a virtual environment:**
+1. **Create a virtual environment:**
+
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate  # Windows: .venv\Scripts\activate
    ```
 
-3. **Install dependencies:**
+1. **Install dependencies:**
+
    ```bash
    pip install -e ".[dev,test]"
    cd js_src && npm ci && cd ..
    ```
 
-4. **Set up pre-commit hooks:**
+1. **Set up pre-commit hooks:**
+
    ```bash
    pre-commit install
    pre-commit install --hook-type commit-msg
@@ -66,6 +70,7 @@ Use `dev.sh` for all development tasks:
 ```
 
 **Commands:**
+
 - `setup` - Set up development environment
 - `build` - Build the project
 - `test` - Run tests
@@ -174,27 +179,32 @@ The project uses semantic versioning with git tags:
 ### Creating a Release
 
 1. **Ensure clean state:**
+
    ```bash
    git status
    git pull origin main
    ```
 
-2. **Run full test suite:**
+1. **Run full test suite:**
+
    ```bash
    ./dev.sh test --security
    ```
 
-3. **Preview release:**
+1. **Preview release:**
+
    ```bash
    ./dev.sh release --dry-run
    ```
 
-4. **Create release:**
+1. **Create release:**
+
    ```bash
    ./dev.sh release
    ```
 
-5. **Push tag (if not auto-pushed):**
+1. **Push tag (if not auto-pushed):**
+
    ```bash
    git push origin --tags
    ```
@@ -280,15 +290,16 @@ In `.github/workflows/`:
 ### Pipeline Stages
 
 1. **Prepare** - Build package and artifacts
-2. **Test** - Run tests on multiple platforms/Python versions
-3. **Security** - Security scanning
-4. **Build Binaries** - Create standalone executables
-5. **Publish** - Upload to PyPI (on tags)
-6. **Release** - Create GitHub release (on tags)
+1. **Test** - Run tests on multiple platforms/Python versions
+1. **Security** - Security scanning
+1. **Build Binaries** - Create standalone executables
+1. **Publish** - Upload to PyPI (on tags)
+1. **Release** - Create GitHub release (on tags)
 
 ### Multiplatform Testing
 
 Tests run on:
+
 - **Operating Systems:** Ubuntu, Windows, macOS
 - **Python Versions:** 3.10, 3.11, 3.12
 
@@ -324,23 +335,27 @@ salvajson/
 ### Common Issues
 
 1. **JavaScript build fails:**
+
    ```bash
    cd js_src && npm ci && npm run build
    ```
 
-2. **Version not updating:**
+1. **Version not updating:**
+
    ```bash
    git fetch --tags
    pip install -e ".[dev,test]"
    ```
 
-3. **Tests failing:**
+1. **Tests failing:**
+
    ```bash
    ./dev.sh clean
    ./dev.sh test --fast
    ```
 
-4. **Pre-commit hooks failing:**
+1. **Pre-commit hooks failing:**
+
    ```bash
    pre-commit run --all-files
    ```
@@ -354,12 +369,13 @@ salvajson/
 ## Contributing
 
 1. **Fork the repository**
-2. **Create a feature branch**
-3. **Make your changes**
-4. **Run tests:** `./dev.sh test`
-5. **Submit a pull request**
+1. **Create a feature branch**
+1. **Make your changes**
+1. **Run tests:** `./dev.sh test`
+1. **Submit a pull request**
 
 All contributions must:
+
 - Pass all tests
 - Follow code style guidelines
 - Include appropriate tests

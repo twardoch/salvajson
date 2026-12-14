@@ -14,35 +14,35 @@ SalvaJSON uses [jsonic](https://github.com/rjrodger/jsonic) — a lenient JavaSc
 pip install salvajson
 ```
 
----
+______________________________________________________________________
 
 ## What SalvaJSON fixes
 
-| Problem | Broken input | Fixed output |
-|---------|-------------|--------------|
-| Unquoted keys | `{name: "Alice"}` | `{"name":"Alice"}` |
-| Single quotes | `{'key': 'value'}` | `{"key":"value"}` |
-| Trailing commas (object) | `{"a": 1,}` | `{"a":1}` |
-| Trailing commas (array) | `[1, 2, 3,]` | `[1,2,3]` |
-| Missing commas | `[1 2 3]` | `[1,2,3]` |
-| JS line comments | `{"a": 1 // note\n}` | `{"a":1}` |
-| JS block comments | `{"a": /* x */ 1}` | `{"a":1}` |
-| Unquoted string values | `{status: active}` | `{"status":"active"}` |
-| Mixed quote styles | `{name: 'Jo', "age": 30}` | `{"name":"Jo","age":30}` |
-| Deeply nested quirks | Any combination of the above | Valid JSON |
+| Problem                  | Broken input                 | Fixed output             |
+| ------------------------ | ---------------------------- | ------------------------ |
+| Unquoted keys            | `{name: "Alice"}`            | `{"name":"Alice"}`       |
+| Single quotes            | `{'key': 'value'}`           | `{"key":"value"}`        |
+| Trailing commas (object) | `{"a": 1,}`                  | `{"a":1}`                |
+| Trailing commas (array)  | `[1, 2, 3,]`                 | `[1,2,3]`                |
+| Missing commas           | `[1 2 3]`                    | `[1,2,3]`                |
+| JS line comments         | `{"a": 1 // note\n}`         | `{"a":1}`                |
+| JS block comments        | `{"a": /* x */ 1}`           | `{"a":1}`                |
+| Unquoted string values   | `{status: active}`           | `{"status":"active"}`    |
+| Mixed quote styles       | `{name: 'Jo', "age": 30}`    | `{"name":"Jo","age":30}` |
+| Deeply nested quirks     | Any combination of the above | Valid JSON               |
 
 ## What SalvaJSON does NOT fix
 
-| Problem | Example | Reason |
-|---------|---------|--------|
+| Problem                        | Example        | Reason                                          |
+| ------------------------------ | -------------- | ----------------------------------------------- |
 | Reversed / mismatched brackets | `}{` or `{[}]` | Structurally ambiguous — jsonic raises an error |
-| Truncated / incomplete JSON | `{"key":` | No way to infer missing value |
-| Binary or non-UTF-8 data | `\xff\xfe...` | Not JSON at any layer |
-| Numbers with leading zeros | `{"n": 01}` | Invalid in JSON and most JS engines |
+| Truncated / incomplete JSON    | `{"key":`      | No way to infer missing value                   |
+| Binary or non-UTF-8 data       | `\xff\xfe...`  | Not JSON at any layer                           |
+| Numbers with leading zeros     | `{"n": 01}`    | Invalid in JSON and most JS engines             |
 
 When jsonic cannot repair the input, a `pythonmonkey.SpiderMonkeyError` is raised containing the jsonic error tag (e.g. `[jsonic/unexpected]`).
 
----
+______________________________________________________________________
 
 ## API reference
 
@@ -65,7 +65,7 @@ salvaj("/* config */ {debug: true, host: localhost}")
 
 **Raises:** `pythonmonkey.SpiderMonkeyError` if jsonic cannot parse the input.
 
----
+______________________________________________________________________
 
 ### `loads(s: bytes | str, **kw) -> Any`
 
@@ -88,10 +88,11 @@ loads(b'{"ok": true}')
 ```
 
 **Raises:**
+
 - `orjson.JSONDecodeError` if valid JSON parsing of the repaired string fails.
 - `pythonmonkey.SpiderMonkeyError` if jsonic cannot repair the input.
 
----
+______________________________________________________________________
 
 ### `dumps(obj, *, indent=None, sort_keys=False, **kw) -> str`
 
@@ -109,7 +110,7 @@ dumps({"b": 2, "a": 1}, sort_keys=True, indent=2)
 
 `indent` always produces 2-space indentation (orjson behaviour). `sort_keys` sorts at all nesting levels. Parameters `skipkeys`, `ensure_ascii`, `check_circular`, `allow_nan`, `cls`, `separators`, and `default` are accepted but ignored.
 
----
+______________________________________________________________________
 
 ## How it works
 
@@ -124,26 +125,27 @@ loads(s)
 
 The SpiderMonkey JS engine is embedded in-process via PythonMonkey — no Node.js subprocess, no network call.
 
----
+______________________________________________________________________
 
 ## Comparison with alternatives
 
-| Library | Approach | Unquoted keys | Single quotes | Comments | Trailing commas | Speed (valid JSON) |
-|---------|----------|:---:|:---:|:---:|:---:|---|
-| **SalvaJSON** | jsonic/SpiderMonkey | ✅ | ✅ | ✅ | ✅ | Fast (orjson fast-path) |
-| `json` (stdlib) | C parser | ❌ | ❌ | ❌ | ❌ | Fast |
-| `orjson` | Rust parser | ❌ | ❌ | ❌ | ❌ | Fastest |
-| `demjson3` | Pure Python | ✅ | ✅ | ✅ | ✅ | Slow (pure Python) |
-| `hjson` | Python/JS | ✅ | ✅ | ✅ | ✅ | Moderate |
-| `json5` | Pure Python | ✅ | ✅ | ✅ | ✅ | Slow (pure Python) |
-| `pyjson5` | C extension | ✅ | ✅ | ✅ | ✅ | Fast |
+| Library         | Approach            | Unquoted keys | Single quotes | Comments | Trailing commas | Speed (valid JSON)      |
+| --------------- | ------------------- | :-----------: | :-----------: | :------: | :-------------: | ----------------------- |
+| **SalvaJSON**   | jsonic/SpiderMonkey |      ✅       |      ✅       |    ✅    |       ✅        | Fast (orjson fast-path) |
+| `json` (stdlib) | C parser            |      ❌       |      ❌       |    ❌    |       ❌        | Fast                    |
+| `orjson`        | Rust parser         |      ❌       |      ❌       |    ❌    |       ❌        | Fastest                 |
+| `demjson3`      | Pure Python         |      ✅       |      ✅       |    ✅    |       ✅        | Slow (pure Python)      |
+| `hjson`         | Python/JS           |      ✅       |      ✅       |    ✅    |       ✅        | Moderate                |
+| `json5`         | Pure Python         |      ✅       |      ✅       |    ✅    |       ✅        | Slow (pure Python)      |
+| `pyjson5`       | C extension         |      ✅       |      ✅       |    ✅    |       ✅        | Fast                    |
 
 SalvaJSON's distinguishing traits:
+
 - **Fast path for valid JSON** — orjson is used directly; the JS engine is never invoked.
 - **In-process JS engine** — no subprocess, no Node.js install required.
 - **jsonic's permissive grammar** — handles more malformed inputs than most pure-Python parsers (missing commas, unquoted values).
 
----
+______________________________________________________________________
 
 ## Installation notes
 
@@ -151,7 +153,7 @@ SalvaJSON pulls in `pythonmonkey` which embeds the SpiderMonkey JS engine. Pre-b
 
 The JS bundle (`salvajson.js`, ~46 KB) is included in the wheel and loaded once at import time.
 
----
+______________________________________________________________________
 
 ## CLI
 
@@ -163,7 +165,7 @@ python -m salvajson broken.json
 echo '{key: "value"}' | python -m salvajson
 ```
 
----
+______________________________________________________________________
 
 ## License
 
